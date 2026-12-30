@@ -216,7 +216,7 @@ function tasks(){roll();const D=L().day,left=unseen().length,fin=!left&&!D.neu,t
     {k:'b',t:'把今天的卡片全部清完',p:todo?`剩 ${todo} 張`:'清空',ok:!todo&&D.neu+D.rev+D.prac>0},
     {k:'c',t:`小測驗 ${quizN()} 題答對 ${passN(quizN())} 題`,p:D.quiz?`最高 ${Math.round(D.quiz*10)} 分`:'還沒考',ok:D.quiz>=8}]}
 /* 簽到：有學習的日子，把暱稱、三個任務、連續天數和累計單字傳到老師的試算表。傳失敗就留著，下次再補 */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbwakIIP8963ZuM6CO6Bsvx_VYWR2Uj6YBzB4DQsUgwouEDX0vurofY6XvmU8XeNZhV6gA/exec';
 const SHEET=location.hostname.endsWith('.github.io')?SHEET_URL:window.SHEET_TEST||'';
 let sendT=0,sendAt=0,sending=false;
 const pack1=()=>JSON.stringify(Object.keys(S.log).sort().slice(-31).map(k=>({...S.log[k],id:S.uid,name:S.name.trim()})));
